@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}Числа{% endblock %}
+{% block content %}
+<h1>Обчислення</h1>
+<form method="post">
+  {% csrf_token %}
+  <label>Число 1: <input type="number" step="any" name="n1" required></label><br><br>
+  <label>Число 2: <input type="number" step="any" name="n2" required></label><br><br>
+  <label>Число 3: <input type="number" step="any" name="n3" required></label><br><br>
+  <label><input type="radio" name="operation" value="min" checked> Мінімум</label><br>
+  <label><input type="radio" name="operation" value="max"> Максимум</label><br>
+  <label><input type="radio" name="operation" value="avg"> Середнє арифметичне</label><br><br>
+  <button type="submit">Обчислити</button>
+</form>
+{% if result %}
+<p><strong>{{ result }}</strong></p>
+{% endif %}
+{% endblock %}

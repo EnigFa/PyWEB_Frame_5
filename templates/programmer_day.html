@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}День програміста{% endblock %}
+{% block content %}
+<h1>День програміста</h1>
+<form method="post">
+  {% csrf_token %}
+  <label>Рік: <input type="number" name="year" required></label><br><br>
+  <button type="submit">Дізнатися дату</button>
+</form>
+{% if result %}
+<p><strong>{{ result }}</strong></p>
+{% endif %}
+{% endblock %}

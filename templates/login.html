@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}Вхід{% endblock %}
+{% block content %}
+<h1>Вхід на сайт</h1>
+<form method="post">
+  {% csrf_token %}
+  <label>Логін: <input type="text" name="username"></label><br><br>
+  <label>Пароль: <input type="password" name="password"></label><br><br>
+  <button type="submit">Увійти</button>
+</form>
+{% if result %}
+<p><strong>{{ result }}</strong></p>
+{% endif %}
+{% endblock %}

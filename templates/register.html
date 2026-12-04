@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block title %}Реєстрація{% endblock %}
+{% block content %}
+<h1>Реєстрація в інтернет-магазині</h1>
+<form method="post">
+  {% csrf_token %}
+  <label>Ім'я: <input type="text" name="first_name" required></label><br><br>
+  <label>Прізвище: <input type="text" name="last_name" required></label><br><br>
+  <label>Вік: <input type="number" name="age" required></label><br><br>
+  <label>Email: <input type="email" name="email" required></label><br><br>
+  <label>Стать:
+    <select name="gender">
+      <option value="Чоловіча">Чоловіча</option>
+      <option value="Жіноча">Жіноча</option>
+      <option value="Інша">Інша</option>
+    </select>
+  </label><br><br>
+  <label>Адреса для доставки: <input type="text" name="address" required></label><br><br>
+  <label><input type="checkbox" name="news"> Бажаєте підписатися на новини нашого інтернет-магазину?</label><br><br>
+  <button type="submit">Зареєструватися</button>
+</form>
+{% if data %}
+<h2>Ваші дані</h2>
+<p>Ім'я: {{ data.first_name }}</p>
+<p>Прізвище: {{ data.last_name }}</p>
+<p>Вік: {{ data.age }}</p>
+<p>Email: {{ data.email }}</p>
+<p>Стать: {{ data.gender }}</p>
+<p>Адреса для доставки: {{ data.address }}</p>
+<p>Підписка на новини: {{ data.news }}</p>
+{% endif %}
+{% endblock %}
